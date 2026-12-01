@@ -1,50 +1,53 @@
 # Steve's Restaurants
 
-A mobile-first restaurant guide Progressive Web App (PWA) built with plain HTML and CSS, hosted on GitHub Pages.
+A mobile-first restaurant guide built as a static site. Plain HTML and CSS, hosted on GitHub Pages.
 
 **Live:** [sdefendre.github.io/steves-restaurants](https://sdefendre.github.io/steves-restaurants/)
 
-## Features
+## What it does
 
-- **Curated lists** — organized into **Want to Go** and **Been** sections with live place counts.
-- **Expandable restaurant cards** — native `<details>`/`<summary>` cards showing cuisine, address, Google Maps links, tap-to-call phone numbers, Instagram handles, websites, personal ratings, and review notes.
-- **Fast visual previews** — lightweight inline AVIF hero previews paired with local photo assets.
-- **Mobile & foldable layout** — responsive design optimized for phones and foldable displays.
-- **Installable PWA** — includes `manifest.webmanifest` and app icons for home screen installation.
+- **Two lists.** Places are split into Want to Go and Been There, each with a place count in the heading.
+- **Expandable cards.** Each place is a native `<details>` card that opens to show cuisine, address, a Google Maps link, Instagram handle, website, rating, and any review notes. Phone numbers are `tel:` links where one is listed.
+- **Inline preview art.** Every card carries a small inline AVIF image, with a remote image fallback on some cards.
+- **Responsive grid.** Two columns on wider screens, one column on phones.
+- **Installable.** A web app manifest and icons let the page install to a home screen.
 
 ## Stack
 
-- Pure static HTML and CSS (no framework, no JavaScript runtime, no build step)
-- Web App Manifest (`manifest.webmanifest`)
-- Static photo assets in `photos/`
-- GitHub Pages hosting (`.nojekyll`)
+- Plain HTML and CSS. No framework, no JavaScript files, no build step.
+- Web app manifest (`manifest.webmanifest`) and app icons.
+- GitHub Pages with `.nojekyll`.
 
-## Running Locally
+## Run locally
 
-Open `index.html` directly in a browser, or serve the repository root with any static HTTP server:
+Serve the repo root:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000`. Opening `index.html` straight from disk also works.
 
 ## Deployment
 
-Deployed automatically via GitHub Pages from the `main` branch.
+GitHub Pages serves the `main` branch. Push to `main` and the site updates.
 
 ## Structure
 
 ```text
 steves-restaurants/
-  index.html            # Complete static page markup, styles, and restaurant cards
-  manifest.webmanifest  # PWA manifest
-  photos/               # Restaurant photography
-  icon-192.png          # PWA icon (192x192)
-  icon-512.png          # PWA icon (512x512)
-  .nojekyll             # Disables Jekyll processing on GitHub Pages
+  index.html            page markup, styles, and every restaurant card
+  manifest.webmanifest  web app manifest
+  photos/               photo files kept with the repo; the page itself uses inline AVIF previews
+  icon-192.png          app icon, 192x192
+  icon-512.png          app icon, 512x512
+  .nojekyll             disables Jekyll processing on GitHub Pages
 ```
+
+## Contributing
+
+Issues and pull requests are welcome. If you add a place, copy an existing card so the markup stays consistent.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © Steve Defendre
