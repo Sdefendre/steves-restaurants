@@ -46,6 +46,7 @@ Hours live on each card as a `data-hours` JSON attribute:
 - `tz` is the restaurant's IANA time zone.
 - `d` keys run `0` (Sunday) to `6` (Saturday). Each day is a list of `[open, close]` local 24h times.
 - `[]` means closed that day. A close at or before the open runs past midnight (`["17:00","02:00"]`; `["00:00","00:00"]` is 24 hours).
+- Optional `note` is a short line shown under the weekly hours (for example, a later bar close). It does not affect the badge.
 - All seven days are required. A card without `data-hours`, or with invalid data, shows Hours unknown.
 
 ## Deployment

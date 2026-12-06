@@ -2,6 +2,7 @@
 // Hours shape: {"tz":"America/New_York","d":{"0":[["11:00","22:00"]],"1":[],...,"6":[...]}}
 // Keys 0=Sunday..6=Saturday. Each [open, close] is local 24h "HH:MM"; close <= open runs past
 // midnight (["17:00","02:00"], ["00:00","00:00"] = 24 hours). [] = closed. Missing/invalid = unknown.
+// Optional "note" (string) is display-only; the page shows it under the weekly hours.
 (function () {
   const DAY = 1440, WEEK = 7 * DAY;
   const NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

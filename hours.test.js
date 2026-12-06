@@ -16,6 +16,11 @@ test('open mid-shift, with closing time', () => {
   assert.deepEqual(status(lunchDinner, at('2026-12-06T20:00')), { state: 'open', detail: 'Closes 9:30 PM' });
 });
 
+test('note is display-only and does not affect status', () => {
+  assert.deepEqual(status({ ...lunchDinner, note: 'Bar open later.' }, at('2026-12-09T12:00')), { state: 'open', detail: 'Closes 2 PM' });
+  assert.equal(weekRows({ ...lunchDinner, note: 'Bar open later.' }, at('2026-12-09T12:00'))[2].text, '11 AM – 2 PM, 5 – 10 PM');
+});
+
 test('before open today', () => {
   assert.deepEqual(status(lunchDinner, at('2026-12-09T10:59')), { state: 'closed', detail: 'Opens 11 AM' });
 });
