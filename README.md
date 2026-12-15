@@ -29,7 +29,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000`. Opening `index.html` straight from disk also works.
 
-Run the hours tests (Node 18+, no install needed):
+Run the [hours tests](hours.test.js) after changing the hours parser or card data. The suite uses Node.js 18 or newer and has no package install step.
 
 ```bash
 node --test
